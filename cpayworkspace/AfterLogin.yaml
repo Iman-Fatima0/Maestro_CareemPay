@@ -1,0 +1,41 @@
+appId: com.careem.careempay
+---
+- launchApp:
+    clearState: true
+
+- extendedWaitUntil:
+    visible: 'Continue with phone number' # or any other selector
+    timeout: 40000 # Timeout in milliseconds
+- longPressOn: Continue with phone number
+- assertVisible:
+    id: auth_phone_num_title
+- assertVisible:
+    id: auth_phone_num_sub_title
+- assertVisible:
+    id: img_country_flag
+- tapOn:
+    id: country_phone_code
+- scrollUntilVisible:
+    element:
+      id: RowPhoneCodePickerDetail_country_name_text_view
+- tapOn: Pakistan
+- tapOn:
+    id: phone_number_edittext
+- assertVisible:
+    id: phone_number_edittext
+- inputText: 301 2345678
+- assertVisible: Back
+- tapOn:
+    id: back
+- assertVisible: Continue
+- longPressOn:
+    id: btn_continue
+- assertVisible: Verify your mobile number
+- assertVisible: You will receive a SMS with a verification pin on +923012345678
+- tapOn:
+    id: edit_otp_code
+- inputText: 1234
+- assertVisible: Enable secure login
+- assertVisible: Secure login provides increased security and faster login experience
+- assertVisible: biometric icon
+- longPressOn: I'll do this later

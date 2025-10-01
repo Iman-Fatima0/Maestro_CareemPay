@@ -1,0 +1,132 @@
+appId: com.careem.careempay
+---
+- launchApp
+#     clearState: true
+- assertVisible:
+    id: NavigationHeader
+- assertVisible:
+    id: CPayButton
+- tapOn:
+    id: CPayButton
+- assertVisible: Tab 0
+- extendedWaitUntil:
+    visible: corridor flag # or any other selector
+    timeout: 40000 # Timeout in milliseconds
+- tapOn: corridor flag
+- extendedWaitUntil:
+    visible:  Search by country or currency # or any other selector
+    timeout: 40000 # Timeout in milliseconds
+- tapOn:
+    point: 8%,13%
+- inputText: U
+- assertVisible: UK
+- tapOn: UK
+- extendedWaitUntil:
+    visible: corridor flag # or any other selector
+    timeout: 40000 # Timeout in milliseconds
+- tapOn:
+    point: 24%,37%
+- inputRandomNumber:
+    length: 3
+- assertVisible: Continue
+- tapOn: Continue
+# - tapOn:
+#     point: 8%,56%
+- assertVisible: Select a recipient
+- assertVisible: Search by name, account or bank
+- tapOn: Search by name, account or bank
+- inputText: T
+- tapOn: Ta H
+- extendedWaitUntil:
+    visible: Confirm your transfer # or any other selector
+    timeout: 40000 # Timeout in milliseconds
+- assertVisible: You send
+- assertVisible:
+    text: Edit
+    index: 1
+- tapOn:
+    text: Edit
+    index: 1
+- assertVisible: AED
+- tapOn:
+    point: 22%,27%
+- inputRandomNumber:
+    length: 3
+- assertVisible: Continue
+- tapOn: Continue
+- assertVisible: Payment method
+- tapOn:
+    text: Edit
+    index: 1
+- extendedWaitUntil:
+    visible: Payment options # or any other selector
+    timeout: 40000 # Timeout in milliseconds
+- assertVisible: Confirm
+- tapOn: Confirm
+- assertVisible: Sender information
+- assertVisible: Purpose of transfer
+- tapOn:
+    text: Edit
+    index: 2
+- assertVisible: Purpose of transfer
+- assertVisible: Search
+- tapOn: Search
+- inputText: s
+- assertVisible: Saving or investment
+- tapOn: Saving or investment
+- assertVisible: Income source
+
+- tapOn:
+    text: Edit
+    index: 3
+- assertVisible: Select an income source
+- assertVisible: Your selection will need a document supporting it for compliance purposes.
+- assertVisible: Savings
+- tapOn:
+    point: 87%,30%
+- assertVisible: Confirm and pay
+- tapOn: Confirm and pay
+- assertVisible: Confirm biometric setup with OTP
+- assertVisible: We have sent an OTP to +971520800505
+- tapOn:
+    point: 4%,22%
+- inputRandomNumber:
+    length: 1
+- tapOn:
+    point: 18%,22%
+- inputRandomNumber:
+    length: 1
+- tapOn:
+    point: 31%,22%
+- inputRandomNumber:
+    length: 1
+- tapOn:
+    point: 45%,22%
+- inputRandomNumber:
+    length: 1
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+

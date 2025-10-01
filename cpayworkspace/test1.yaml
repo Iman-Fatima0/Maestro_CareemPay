@@ -1,0 +1,93 @@
+appId: com.careem.careempay
+---
+- launchApp:
+    clearState: true
+
+- extendedWaitUntil:
+    visible: 'Continue with phone number' # or any other selector
+    timeout: 40000 # Timeout in milliseconds
+- longPressOn: Continue with phone number
+
+- assertVisible:
+    id: auth_phone_num_title
+- assertVisible:
+    id: auth_phone_num_sub_title
+- assertVisible:
+    id: img_country_flag
+- tapOn:
+    id: country_phone_code
+- assertVisible:
+    id: search_edit_text
+- tapOn: Search…
+- inputText: 'P'
+- scrollUntilVisible:
+    element:
+      text: Pakistan
+- tapOn: Pakistan
+- assertVisible:
+    id: auth_phone_num_title
+- assertVisible:
+    id: auth_phone_num_sub_title
+- tapOn:
+    id: phone_number_edittext
+- assertVisible:
+    id: phone_number_edittext
+- inputText: 301 2345678
+# - assertVisible: Back
+# - tapOn:
+#     id: back
+- assertVisible: Continue
+- longPressOn:
+    id: btn_continue
+- assertVisible: Verify your mobile number
+- assertVisible: You will receive a SMS with a verification pin on +923012345678
+- tapOn:
+    id: edit_otp_code
+- inputText: 1234
+- runFlow:
+    when:
+      visible: Enable secure login
+    commands:
+      - assertVisible: Enable secure login
+      - assertVisible: Secure login provides increased security and faster login experience
+      - assertVisible: biometric icon
+      - longPressOn: I'll do this later
+- assertVisible:
+    id: title_label
+- assertVisible:
+    id: desc_label
+- tapOn:
+    id: edt_name
+- inputRandomText:
+    length: 10
+- assertVisible: Submit
+- longPressOn: Submit
+- runFlow:
+    when:
+      visible: Help us get to know you
+    commands:
+      - assertVisible: Enjoy special deals and a better app experience in just few quick steps
+      - assertVisible: Let's get started
+      - tapOn: Let's get started
+# - assertVisible:
+#     id: screen_title
+# - assertVisible:
+#     id: challenge_title
+# - assertVisible:
+#     id: challenge_answer
+# - assertVisible:
+#     id: btn_yes
+# - assertVisible:
+#     id: btn_no
+# - longPressOn:
+#     id: btn_no
+# - assertVisible: What's your name?
+# - assertVisible:
+#     id: desc_label
+# - assertVisible:
+#     id: name_layout
+# - tapOn:
+#     id: name_layout
+# - inputRandomText:
+#     length: 10
+

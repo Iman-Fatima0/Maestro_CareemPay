@@ -1,0 +1,20 @@
+appId: com.careem.careempay
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: grant_dialog
+- assertVisible:
+    id: permission_icon
+- assertVisible:
+    id: permission_message
+- assertVisible:
+    id: permission_location_accuracy_radio_fine
+- assertVisible:
+    id: permission_location_accuracy_radio_coarse
+- assertVisible:
+    id: permission_allow_foreground_only_button
+- assertVisible:
+    id: permission_allow_one_time_button
+- assertVisible:
+    id: permission_deny_button

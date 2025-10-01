@@ -1,0 +1,37 @@
+appId: com.careem.careempay
+---
+- launchApp
+    # clearState: true
+- assertVisible: Pay Bills
+- assertVisible: Your accounts
+- assertVisible: Add a new account
+- tapOn: Add a new account
+- extendedWaitUntil:
+    visible: Bills & recharge # or any other selector
+    timeout: 40000 # Timeout in milliseconds- 
+- assertVisible: Your accounts
+- assertVisible: Add bills and recharges
+- assertVisible: Mobile, Electricity, Transport, Cooling and more
+- assertVisible: Etihad WE
+- tapOn: Etihad WE
+- extendedWaitUntil:
+    visible: Etihad Water & Electricity # or any other selector
+    timeout: 40000 # Timeout in milliseconds- 
+- assertVisible: Pay water and electricity bills, easily and quickly.  Add an account and pay in one tap
+- tapOn: "Example: 22100028XXXX"
+- inputText: 221000281234
+- runFlow:
+        when:
+            visible: Back
+        commands:
+            - tapOn: back
+- assertVisible: Confirm
+- tapOn: Confirm
+
+  
+
+
+
+
+
+

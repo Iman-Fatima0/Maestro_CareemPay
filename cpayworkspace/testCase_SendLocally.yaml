@@ -1,0 +1,82 @@
+appId: com.careem.careempay
+---
+- launchApp
+  
+- assertVisible: Send Locally
+- assertVisible: Add recipient manually
+- tapOn:
+    point: 4%,65%
+- assertVisible: Add a new contact
+- assertVisible: Their details will be added to your Careem Pay contacts list.
+- assertVisible: Name
+- tapOn:
+    point: 6%,26%
+- inputText: Iman Fatima
+- assertVisible: Contact phone number
+- assertVisible: Country Picker
+- tapOn: Country Picker
+- assertVisible: Select country
+- assertVisible: Find country
+- tapOn: Find country
+- inputText: U
+- assertVisible: United Arab Emirates
+- tapOn: United Arab Emirates
+- assertVisible: Phone Number Field
+- tapOn: 50 123 4567
+- inputText: 50 123 4567
+- runFlow:
+        when:
+            visible: Back
+        commands:
+            - tapOn: back
+- assertVisible: Add this contact
+- tapOn:
+    id: Add this contact
+- assertVisible: Enter amount
+- assertVisible: Amount
+- assertVisible:
+    id: amount_text_field
+- tapOn:
+    id: amount_text_field
+- inputRandomNumber:
+    length: 3
+- runFlow:
+        when:
+            visible: Back
+        commands:
+            - tapOn: back
+- tapOn:
+    point: 4%,35%
+- inputRandomText:
+    length: 20
+- runFlow:
+        when:
+            visible: Back
+        commands:
+            - tapOn: back
+- assertVisible: Continue
+- tapOn: Continue
+- assertVisible: Review transfer details
+- assertVisible: Select payment method
+- tapOn: Select payment method
+- assertVisible: Review and pay
+- tapOn:
+    point: 83%,74%
+- assertVisible: Payment options
+- assertVisible: International
+- tapOn:
+    point: 83%,28%
+- assertVisible: Confirm
+- tapOn: Confirm
+- assertVisible: Transfer with Careem Pay
+- tapOn: Transfer with Careem Pay
+
+
+
+
+
+
+
+
+
+

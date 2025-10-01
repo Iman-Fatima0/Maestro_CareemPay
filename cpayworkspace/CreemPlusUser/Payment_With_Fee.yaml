@@ -1,0 +1,231 @@
+#Flow with Payment with fee on existing recipient
+
+appId: com.careem.acma.qa
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: ContinueWithPhoneNumber
+- tapOn:
+    id: ContinueWithPhoneNumber
+- assertVisible:
+    id: auth_phone_num_title
+- assertVisible:
+    id: auth_phone_num_sub_title
+- assertVisible:
+    id: country_model
+- tapOn:
+    id: country_model
+- assertVisible: Select Country/Region
+- tapOn: Search...
+- inputText: 'United'
+- assertVisible: United Arab Emirates
+- tapOn: United Arab Emirates
+- runFlow:
+    when:
+      visible: Back
+    commands:
+      - tapOn: back
+- assertVisible: 50 123 4567
+- tapOn: 50 123 4567
+- inputText: 520800505
+- assertVisible: Continue
+- tapOn:
+    id: btn_continue
+- runFlow:
+    when:
+      visible: Back
+    commands:
+      - tapOn: back
+- assertVisible:
+    id: verification_heading
+- assertVisible:
+    id: verification_note
+- assertVisible:
+    id: edit_otp_code
+- tapOn:
+    id: edit_otp_code
+- inputRandomNumber:
+    length: 4
+- runFlow:
+    when:
+      visible: Back
+    commands:
+      - tapOn: back
+- assertVisible: Enable secure login
+- assertVisible: Secure login provides increased security and faster login experience
+- assertVisible: I'll do this later
+- tapOn: I'll do this later
+- assertVisible: payText
+- tapOn: payText
+- assertVisible:
+    id: organisms_feed
+- assertVisible: Send Abroad
+- tapOn: Send Abroad
+- assertVisible: corridor flag
+- tapOn: corridor flag
+- assertVisible: Where do you want to send?
+- assertVisible: Search by country or currency
+- tapOn: Search by country or currency
+- inputText: "P"
+- assertVisible: Pakistan
+- tapOn: Pakistan
+- runFlow:
+    when:
+      visible: Back
+    commands:
+      - tapOn: back
+- runFlow:
+    when:
+      visible: Pakistan
+    commands:
+      - longPressOn:
+          point: 28%,39%
+      - assertVisible: Backspace
+      - longPressOn: Backspace
+      - inputText: 1000
+- runFlow:
+    when:
+      visible: Back
+    commands:
+      - tapOn: back
+- assertVisible: Fee
+- assertVisible: Zero fees
+- assertVisible: Continue
+- tapOn: Continue
+- assertVisible: Select a recipient
+- assertVisible: Search by name, account or bank
+- tapOn: Search by name, account or bank
+- inputText: "I"
+- assertVisible: Iman Fatima
+- tapOn: Iman Fatima
+- assertVisible: Confirm your transfer
+- assertVisible: Confirm and pay
+- tapOn: Confirm and pay
+
+- assertVisible: Confirm biometric setup with OTP
+- tapOn:
+    point: 4%,28%
+- inputRandomNumber:
+    length: 1
+- tapOn:
+    point: 19%,28%
+- inputRandomNumber:
+    length: 1
+- tapOn:
+    point: 33%,28%
+- inputRandomNumber:
+    length: 1
+- tapOn:
+    point: 48%,28%
+- inputRandomNumber:
+    length: 1
+- assertVisible: Transfer to Iman Fatima
+
+
+
+
+
+
+
+# - assertVisible: Add
+# - tapOn: Add
+# - assertVisible: Add new recipient
+# - assertVisible: Who are you sending money to?
+# - assertVisible: Adding a new recipient will only takes 2 minutes
+# - assertVisible: My account
+# - tapOn: My account
+# - tapOn: chevronRight
+# - assertVisible: Add recipient
+# - assertVisible: Bank account
+# - tapOn: Bank account
+# - assertVisible: We currently don’t accept business or charity accounts.
+# - assertVisible: Your bank details
+# - assertVisible: Check your details for a smooth transfer
+# - assertVisible: Bank account number
+# - tapOn: ____ ____ ____ ____ ____
+# - inputText: PK36SCBL0000001123456702
+# - runFlow:
+#     when:
+#       visible: Back
+#     commands:
+#       - tapOn: back
+# - assertVisible: Bank name
+# - assertVisible: Select the bank name
+# - tapOn: chevronDown
+# - assertVisible: Select recipient's bank
+# - assertVisible: Find bank
+# - tapOn: Find bank
+# - inputText: "M"
+# - runFlow:
+#     when:
+#       visible: Back
+#     commands:
+#       - tapOn: back
+# - assertVisible: Meezan Bank
+# - tapOn: Meezan Bank
+# - assertVisible: Add recipient
+# - assertVisible: Confirm and continue
+# - tapOn: Confirm and continue
+# - assertVisible: Add recipient
+# - assertVisible: Your personal details
+# - assertVisible: Make sure they match your bank account records
+# - assertVisible: Full name
+# - assertVisible: Enter full name
+# - tapOn: Enter full name
+# - inputText: "Iman Fatima"
+# - runFlow:
+#     when:
+#       visible: Back
+#     commands:
+#       - tapOn: back
+# - assertVisible: Nationality
+# - tapOn: chevronDown
+# - assertVisible: Recipients nationality
+# - assertVisible: Select the nationality. This information is required to process the transfer faster.
+# - assertVisible: Find country
+# - tapOn: Find country
+# - inputText: "P"
+# - assertVisible: Pakistan
+# - tapOn: Pakistan
+# - runFlow:
+#     when:
+#       visible: Back
+#     commands:
+#       - tapOn: back
+# - assertVisible: Phone number
+# - tapOn: 301 2345678
+# - inputText: 3334487403
+# - runFlow:
+#     when:
+#       visible: Back
+#     commands:
+#       - tapOn: back
+# - assertVisible: Confirm and continue
+# - tapOn: Confirm and continue
+# - assertVisible: Confirm your transfer
+# - assertVisible: Confirm and pay
+# - tapOn: Confirm and pay
+
+# - assertVisible: Confirm biometric setup with OTP
+# - tapOn:
+#     point: 4%,28%
+# - inputRandomNumber:
+#     length: 1
+# - tapOn:
+#     point: 19%,28%
+# - inputRandomNumber:
+#     length: 1
+# - tapOn:
+#     point: 33%,28%
+# - inputRandomNumber:
+#     length: 1
+# - tapOn:
+#     point: 48%,28%
+# - inputRandomNumber:
+#     length: 1
+# - assertVisible: Transfer to Iman Fatima
+
+
+
+
